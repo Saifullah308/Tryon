@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Try-On Basic Demo</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #111;
+            color: #fff;
+            text-align: center;
+        }
+
+        #video,
+        #canvas {
+            margin-top: 20px;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+        }
+
+        #startBtn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #28a745;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+        }
+
+        #startBtn:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>👓 Virtual Try-On (Basic)</h1>
+    <button id="startBtn">Start Camera</button><br>
+    <video id="video" width="640" height="480" autoplay muted playsinline style="display:none;"></video>
+    <canvas id="canvas" width="640" height="480"></canvas>
+
+    <script>
+        const startBtn = document.getElementById("startBtn");
+        const video = document.getElementById("video");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+
+        // Sunglasses PNG (Transparent background)
+        const overlay = new Image();
+        overlay.src = "1.png"; // 👈 abhi demo link diya hai
+
+        startBtn.addEventListener("click", async () => {
+            // Start Camera
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            video.style.display = "block";
+
+            // Start Drawing Loop
+            requestAnimationFrame(draw);
+        });
+
+        function draw() {
+            ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+            // Overlay sunglasses (static position demo)
+            ctx.drawImage(overlay, 220, 150, 200, 100);
+
+            requestAnimationFrame(draw);
+        }
+    </script>
+</body>
+
+</html>
